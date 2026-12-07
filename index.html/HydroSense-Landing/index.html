@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HydroSense — Controla tu consumo de agua en tiempo real, detecta fugas silenciosas y ahorra de forma simple." />
+  <title>HydroSense — Controla tu consumo de agua</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="app-screen-mode">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <!-- Encabezado principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" data-nav-view="inicio" aria-label="HydroSense Inicio">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          </svg>
+        </span>
+        <span class="brand-name">HydroSense</span>
+      </a>
+
+      <div class="header-actions">
+        <label class="accessible-toggle" for="toggle-modo-accesible">
+          <span>Modo Accesible</span>
+          <input type="checkbox" id="toggle-modo-accesible" role="switch" aria-label="Activar modo accesible con texto ampliado y alto contraste" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. Hero / Bienvenida (Mockup: HydroSense · Bienvenida) -->
+    <section id="inicio" class="hero-section app-view" data-view="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge badge-teal">EMPIEZA EN UN MINUTO</span>
+          <h1>HydroSense</h1>
+          <p class="hero-subtitle">Controla tu consumo de agua y ahorra de forma simple.</p>
+          <p class="hero-description">
+            Conecta sensores IoT de bajo costo a tu hogar o local comunitario, detecta fugas silenciosas al instante y reduce el monto de tu recibo mensual.
+          </p>
+          <div class="hero-cta">
+            <a href="#acceso" class="btn btn-primary" data-open-auth="register">Registrarse</a>
+            <a href="#acceso" class="btn btn-outline" data-open-auth="login">Iniciar sesión</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Ilustración del ecosistema HydroSense conectado al hogar">
+          <div class="hero-orbit">
+            <div class="orbit-node orbit-top-left" title="Monitoreo de flujo">
+              <img src="assets/icons/drop.svg" alt="Ícono de consumo de agua" />
+            </div>
+            <div class="orbit-node orbit-top-right" title="Ahorro sostenible">
+              <img src="assets/icons/leaf.svg" alt="Ícono de sostenibilidad ambiental" />
+            </div>
+            <div class="orbit-center">
+              <img src="assets/icons/home_iot.svg" alt="Hogar conectado con sensor HydroSense" />
+              <span class="status-dots" aria-hidden="true">• •</span>
+            </div>
+            <div class="orbit-node orbit-bottom-right" title="Estadísticas en tiempo real">
+              <img src="assets/icons/chart.svg" alt="Ícono de análisis e historial" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Hub Principal del Usuario (Consistente con pantallas secundarias) -->
+    <section id="funcionalidades" class="section section-panel-view app-view" data-view="panel" hidden>
+      <!-- Barra de subnavegación alineada a la izquierda igual que analisis.html -->
+      <nav class="hs-subnav" aria-label="Navegación del panel">
+        <a href="#funcionalidades" class="hs-nav-item active" data-nav-view="panel" aria-current="page">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Inicio</span>
+        </a>
+        <a href="pages/analisis.html" class="hs-nav-item" data-page="analisis.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>Análisis</span>
+        </a>
+        <a href="pages/retos.html" class="hs-nav-item" data-page="retos.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+          </svg>
+          <span>Retos</span>
+        </a>
+        <a href="pages/proyeccion.html" class="hs-nav-item" data-page="proyeccion.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+          </svg>
+          <span>Proyección y ahorro</span>
+        </a>
+        <a href="pages/consejos.html" class="hs-nav-item" data-page="consejos.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+          </svg>
+          <span>Guías y consejos</span>
+        </a>
+        <a href="pages/dispositivos.html" class="hs-nav-item" data-page="dispositivos.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+          </svg>
+          <span>Dispositivos</span>
+        </a>
+      </nav>
+
+      <!-- Contenedor .hs-panel-container idéntico en ancho (1200px) y padding (28px 32px 48px) a .hs-container -->
+      <div class="hs-panel-container">
+        <div id="banner-retorno-lider" class="lider-return-bar" hidden>
+          <span>Estás viendo tu consumo personal desde una cuenta de <strong>Líder comunitario</strong>.</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-volver-panel-lider">← Volver al panel comunitario</button>
+        </div>
+
+        <div class="panel-page-header">
+          <div>
+            <span class="eyebrow">PANEL PRINCIPAL DEL HOGAR</span>
+            <h2 id="hub-saludo" class="panel-page-title">Hola</h2>
+          </div>
+          <div class="panel-page-actions">
+            <span class="badge badge-teal" id="hub-perfil-tag">Jefe de hogar</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-cerrar-sesion" hidden>Cerrar sesión</button>
+          </div>
+        </div>
+
+        <!-- Distribución 2 columnas igual a pantallas secundarias (1fr 1.25fr, gap 24px) -->
+        <div class="panel-dashboard-grid">
+          <!-- Columna izquierda: Consumo diario -->
+          <article class="card metric-card panel-card">
+            <div class="card-top">
+              <h3 class="panel-card-title">Consumo diario</h3>
+              <span class="badge badge-teal">En línea</span>
+            </div>
+            <div class="ring-metric" id="ring-consumo-diario" style="--ring-pct: 75%;" role="img" aria-label="145 litros consumidos hoy, 75% del límite diario alcanzado">
+              <div class="ring-metric-inner">
+                <strong id="litros-hoy">145 L</strong>
+              </div>
+            </div>
+            <p class="panel-card-subtitle" id="texto-limite-diario" style="text-align:center;">75% del límite diario alcanzado</p>
+            <p class="panel-card-subtitle" style="text-align:center; margin-top:4px; color: var(--color-dark); font-weight: 600;">
+              Dinero ahorrado en el mes: <span id="soles-hoy" class="text-teal">S/ 4.20</span>
+            </p>
+            <a href="pages/analisis.html#desglose-consumo" class="btn btn-outline btn-full panel-btn-sm" style="margin-top:16px;">Ver panel completo</a>
+          </article>
+
+          <!-- Columna derecha: Accesos directos -->
+          <div class="panel-shortcuts-col">
+            <h3 class="panel-section-label">Accesos directos</h3>
+            <div class="shortcuts-grid">
+              <a href="pages/analisis.html#desglose-consumo" class="card shortcut-card panel-card">
+                <div class="shortcut-icon-box is-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+                  </svg>
+                </div>
+                <h3 class="panel-card-title">Desglose de Consumo</h3>
+                <p class="panel-card-subtitle">Ducha (40%), lavadero (25%), cocina (20%) y otros (15%).</p>
+              </a>
+
+              <a href="pages/proyeccion.html" class="card shortcut-card panel-card">
+                <div class="shortcut-icon-box is-teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+                  </svg>
+                </div>
+                <h3 class="panel-card-title">Proyección y Ahorro</h3>
+                <p class="panel-card-subtitle">Estimación mensual SEDAPAL y ahorro con meta del 15%.</p>
+              </a>
+
+              <a href="pages/retos.html" class="card shortcut-card panel-card">
+                <div class="shortcut-icon-box is-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                  </svg>
+                </div>
+                <h3 class="panel-card-title">Retos y Trofeos</h3>
+                <p class="panel-card-subtitle">Reto “Ducha de 5 minutos” y ranking vecinal anónimo.</p>
+              </a>
+
+              <a href="pages/consejos.html" class="card shortcut-card panel-card">
+                <div class="shortcut-icon-box is-teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+                  </svg>
+                </div>
+                <h3 class="panel-card-title">Guías y Consejos</h3>
+                <p class="panel-card-subtitle">Alertas ante fugas, cortes programados y ahorro diario.</p>
+              </a>
+
+              <a href="pages/dispositivos.html" class="card shortcut-card shortcut-card-wide panel-card">
+                <div class="shortcut-wide-inner">
+                  <div class="shortcut-icon-box is-blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="panel-card-title">Dispositivos Vinculados</h3>
+                    <p class="panel-card-subtitle">Sensor Principal (<strong id="hub-sensor-code">HS-BA-2409-0186</strong> · En línea) y gestión IoT.</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-grid" id="mi-hogar">
+          <article class="card panel-card">
+            <h3 class="panel-card-title">Notificaciones y canales</h3>
+            <p class="panel-card-subtitle">Elige por dónde y de qué quieres recibir alertas.</p>
+            <form id="form-notificaciones" novalidate>
+              <fieldset class="config-fieldset"><legend>Canales</legend>
+                <label class="config-check"><input type="checkbox" name="app"> En la aplicación</label>
+                <label class="config-check"><input type="checkbox" name="whatsapp"> WhatsApp</label>
+                <label class="config-check"><input type="checkbox" name="email"> Correo electrónico</label>
+              </fieldset>
+              <fieldset class="config-fieldset"><legend>Tipos de alerta</legend>
+                <label class="config-check"><input type="checkbox" name="fuga"> Fugas continuas</label>
+                <label class="config-check"><input type="checkbox" name="corte"> Cortes de servicio</label>
+                <label class="config-check"><input type="checkbox" name="limite"> Límite diario superado</label>
+                <label class="config-check"><input type="checkbox" name="presion"> Variaciones de presión</label>
+              </fieldset>
+              <button type="submit" class="btn btn-primary btn-sm">Guardar preferencias</button>
+              <p id="estado-notificaciones" class="form-feedback" aria-live="polite"></p>
+            </form>
+          </article>
+
+          <article class="card panel-card">
+            <h3 class="panel-card-title">Mi perfil y límites</h3>
+            <p class="panel-card-subtitle">Ajusta tu meta diaria y tu presupuesto mensual.</p>
+            <form id="form-limites" novalidate>
+              <div class="form-group">
+                <label for="cfg-limite-diario">Límite diario de consumo (litros)</label>
+                <input type="number" id="cfg-limite-diario" min="50" max="2000" step="10" value="200" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-presupuesto">Presupuesto mensual (S/)</label>
+                <input type="number" id="cfg-presupuesto" min="1" step="0.5" value="60" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Guardar límites</button>
+              <p id="estado-limites" class="form-feedback" aria-live="polite"></p>
+            </form>
+          </article>
+
+          <article class="card panel-card">
+            <h3 class="panel-card-title">Mi hogar compartido</h3>
+            <p class="panel-card-subtitle">Código de invitación: <strong id="codigo-invitacion">HS-000000</strong>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-copiar-codigo">Copiar</button></p>
+            <ul class="config-list" id="lista-roommates" aria-label="Integrantes del hogar"></ul>
+            <form id="form-roommate" novalidate>
+              <div class="form-group"><label for="rm-nombre">Nombre del integrante</label><input type="text" id="rm-nombre" maxlength="40" /></div>
+              <div class="form-group"><label for="rm-correo">Correo (opcional)</label><input type="email" id="rm-correo" /></div>
+              <div class="form-group"><label for="rm-rol">Rol</label>
+                <select id="rm-rol"><option>Miembro</option><option>Administrador</option><option>Invitado</option></select></div>
+              <button type="submit" class="btn btn-primary btn-sm">Agregar integrante</button>
+              <p id="estado-roommate" class="form-feedback" aria-live="polite"></p>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. Hub Principal del Líder Comunitario (Mockup: Líder Comunitario) -->
+    <section id="panel-lider" class="section section-panel-view app-view" data-view="panel-lider" hidden>
+      <!-- Barra de subnavegación comunitaria -->
+      <nav class="hs-subnav" aria-label="Navegación del panel comunitario">
+        <a href="#panel-lider" class="hs-nav-item active" aria-current="page" data-lider-static>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Inicio</span>
+        </a>
+        <a href="pages/monitoreo.html" class="hs-nav-item">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Gestión</span>
+        </a>
+        <a href="pages/incidencias.html" class="hs-nav-item">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>Incidencias</span>
+        </a>
+        <a href="pages/medidores.html" class="hs-nav-item">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>
+          </svg>
+          <span>Medidores</span>
+        </a>
+        <a href="pages/comunicados.html" class="hs-nav-item">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span>Comunicados</span>
+        </a>
+      </nav>
+
+      <div class="hs-panel-container">
+        <div class="panel-page-header">
+          <div>
+            <span class="eyebrow">PANEL DE LÍDER COMUNITARIO</span>
+            <h2 id="lider-saludo" class="panel-page-title">Hola, líder</h2>
+          </div>
+          <div class="panel-page-actions">
+            <span class="badge badge-teal">Líder comunitario</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-cerrar-sesion-lider">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <div class="panel-dashboard-grid">
+          <!-- Columna izquierda: Resumen de Consumo del Edificio + Botones funcionales -->
+          <div class="lider-left-col">
+            <article class="card metric-card panel-card">
+              <div class="card-top">
+                <h3 class="panel-card-title">Consumo del Edificio</h3>
+                <span class="badge badge-teal">En rango (-6.4%)</span>
+              </div>
+
+              <div class="lider-kpi-box">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+                  <strong class="lider-kpi-value">450 m³</strong>
+                  <span style="font-size:0.82rem; font-weight:700; color:var(--color-teal);">Hoy: 3,895 L · Sem: 27.4 m³</span>
+                </div>
+                <span class="lider-kpi-period">Acumulado mensual · 24 hogares (Meta máx: 480 m³)</span>
+              </div>
+
+              <!-- Desglose visual por zonas del condominio -->
+              <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;" aria-label="Desglose de consumo por torre">
+                <div>
+                  <div class="progress-meta" style="margin-bottom:3px; font-size:0.8rem;">
+                    <span>Edificio A (7 dptos.)</span>
+                    <strong>142 m³ (31.5%)</strong>
+                  </div>
+                  <div class="progress-track" style="height:7px; margin-bottom:0;">
+                    <div class="progress-fill" style="width: 78%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="progress-meta" style="margin-bottom:3px; font-size:0.8rem;">
+                    <span>Edificio B (7 dptos.)</span>
+                    <strong>138 m³ (30.7%)</strong>
+                  </div>
+                  <div class="progress-track" style="height:7px; margin-bottom:0;">
+                    <div class="progress-fill" style="width: 74%; background-color:#087F8C;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="progress-meta" style="margin-bottom:3px; font-size:0.8rem;">
+                    <span>Edificio C (7 dptos.) + Áreas Comunes</span>
+                    <strong>170 m³ (37.8%)</strong>
+                  </div>
+                  <div class="progress-track" style="height:7px; margin-bottom:0;">
+                    <div class="progress-fill" style="width: 86%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="progress-meta" style="margin-top: 14px;">
+                <span>Hogares en rango de ahorro</span>
+                <strong class="text-teal">85 % (20/24)</strong>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" style="width: 85%;"></div>
+              </div>
+              <p class="panel-card-subtitle" style="margin-top: 8px;">
+                Ahorro colectivo frente al mes anterior: <strong class="text-teal">S/ 310.00</strong>
+              </p>
+            </article>
+
+            <!-- Botón funcional: "Mi consumo" -> lleva al menú de consumo personal (#funcionalidades) -->
+            <button type="button" class="card panel-card lider-my-consumption-btn" id="btn-mi-consumo">
+              <div class="lider-my-consumption-inner">
+                <div class="shortcut-icon-box is-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  </svg>
+                </div>
+                <div class="lider-my-consumption-copy">
+                  <h3 class="panel-card-title">Mi consumo</h3>
+                  <p class="panel-card-subtitle">Ver el consumo personal de mi hogar (145 L hoy)</p>
+                </div>
+                <span class="lider-chevron" aria-hidden="true">›</span>
+              </div>
+            </button>
+
+            <!-- Botón funcional: "Gestión de la comunidad" -> lleva a pages/monitoreo.html -->
+            <a href="pages/monitoreo.html" class="card panel-card lider-my-consumption-btn" id="btn-gestion-comunidad">
+              <div class="lider-my-consumption-inner">
+                <div class="shortcut-icon-box is-teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </div>
+                <div class="lider-my-consumption-copy">
+                  <h3 class="panel-card-title">Gestión de la comunidad</h3>
+                  <p class="panel-card-subtitle">Presupuesto, cuotas vecinales y bitácora de incidentes</p>
+                </div>
+                <span class="lider-chevron" aria-hidden="true">›</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Columna derecha: Accesos comunitarios (maquetados, aún no funcionales) -->
+          <div class="panel-shortcuts-col">
+            <div class="lider-shortcuts-header">
+              <h3 class="panel-section-label" style="margin:0;">Gestión Comunitaria</h3>
+              <a href="pages/comunicados.html?compose=1" class="btn btn-primary btn-sm lider-btn-alerta" id="btn-emitir-comunicado-hub">
+                <span aria-hidden="true">📢</span> Emitir Comunicado
+              </a>
+            </div>
+
+            <div class="shortcuts-grid">
+              <a href="pages/incidencias.html" class="card shortcut-card panel-card" id="card-panel-incidencias">
+                <div class="shortcut-icon-box is-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </div>
+                <h3 class="panel-card-title">Panel de Incidencias y Fugas</h3>
+                <p class="panel-card-subtitle">2 reportes activos en tuberías comunes y revisión de llaves.</p>
+              </a>
+
+              <a href="pages/medidores.html" class="card shortcut-card panel-card" id="card-mapa-medidores">
+                <div class="shortcut-icon-box is-teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>
+                  </svg>
+                </div>
+                <h3 class="panel-card-title">Mapa de Medidores</h3>
+                <p class="panel-card-subtitle">Estado en tiempo real de los 24 medidores IoT del condominio.</p>
+              </a>
+
+              <a href="pages/comunicados.html" class="card shortcut-card shortcut-card-wide panel-card" id="card-difusion-comunicados">
+                <div class="shortcut-wide-inner">
+                  <div class="shortcut-icon-box is-blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="panel-card-title">Difusión de Comunicados</h3>
+                    <p class="panel-card-subtitle">Envío de avisos de mantenimiento, cortes programados y estado de cuotas vecinales.</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-grid">
+          <article class="card panel-card">
+            <h3 class="panel-card-title">Roles y accesos del grupo</h3>
+            <p class="panel-card-subtitle">Define quién administra la comunidad. Código de invitación: <strong>comparte el de “Mi hogar”</strong>.</p>
+            <ul class="config-list" id="lista-roles-lider" aria-label="Integrantes y roles"></ul>
+            <p class="helper-text">Para agregar integrantes usa “Mi hogar compartido” en tu consumo personal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Acceso, Selección de Perfil y Registro (Mockups 4.6) -->
+    <section id="acceso" class="section app-view" data-view="acceso" hidden>
+      <div class="container auth-grid">
+        <div class="card auth-info">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
+            <span class="badge badge-blue" id="badge-perfil-activo">Jefe de hogar</span>
+            <button type="button" class="btn btn-outline btn-sm" data-nav-view="inicio">← Volver</button>
+          </div>
+          <h2>Crea tu cuenta o inicia sesión</h2>
+          <p>Guarda tus datos, vincula tu sensor IoT y recibe alertas de consumo en tiempo real.</p>
+
+          <!-- Selector desplegable de Perfil / Rol (unificado aquí) -->
+          <div class="form-group" style="margin-top: 18px;">
+            <label for="select-perfil-acceso">¿Cómo usarás HydroSense? (Tipo de perfil)</label>
+            <select id="select-perfil-acceso" name="perfil_usuario">
+              <option value="hogar" selected>01 · Jefe de hogar</option>
+              <option value="estudiante">02 · Estudiante / Roommate</option>
+              <option value="lider">03 · Líder comunitario</option>
+            </select>
+          </div>
+
+          <!-- Detalle dinámico según el perfil seleccionado -->
+          <div id="panel-detalle-perfil" class="inline-panel" style="margin-top: 12px; padding: 16px;" aria-live="polite"></div>
+
+          <ul class="check-list" style="margin-top: 18px;">
+            <li>Validación instantánea de correo y contraseña segura.</li>
+            <li>Compatible con acceso biométrico (huella / Face ID) en un toque.</li>
+            <li>Asistente por voz y texto en lenguaje cotidiano.</li>
+          </ul>
+        </div>
+
+        <div class="card auth-form-wrap">
+          <div class="auth-tabs" role="tablist" aria-label="Opciones de acceso">
+            <button type="button" class="auth-tab" role="tab" aria-selected="true" data-auth-tab="register" id="tab-register">Crear cuenta</button>
+            <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-tab="login" id="tab-login">Iniciar sesión</button>
+          </div>
+
+          <!-- Formulario: Crear cuenta + Verificación de código por correo -->
+          <form id="form-registro" class="auth-form" novalidate>
+            <h3 style="margin-top:0;">Crea tu cuenta</h3>
+
+            <div id="paso-datos-registro">
+              <div class="form-group">
+                <label for="reg-email">Correo electrónico</label>
+                <input type="email" id="reg-email" name="email" placeholder="ana@correo.com" autocomplete="email" required />
+                <small id="error-email" class="form-feedback" aria-live="polite"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-password">Contraseña</label>
+                <input type="password" id="reg-password" name="password" placeholder="Mínimo 8 caracteres y 1 número" autocomplete="new-password" required />
+                <small id="error-password" class="form-feedback" aria-live="polite"></small>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Crear cuenta</button>
+            </div>
+
+            <!-- Paso 2: Verificación de código enviado al correo -->
+            <div id="paso-verificar-codigo" class="verify-code-box" hidden>
+              <p class="helper-text" id="texto-correo-enviado" style="margin-top:0;">
+                Enviamos un código de 6 dígitos a tu correo.
+              </p>
+              <div class="form-group">
+                <label for="reg-codigo">Código de verificación</label>
+                <input type="text" id="reg-codigo" name="codigo" inputmode="numeric" maxlength="6" placeholder="Ej. 482910" autocomplete="one-time-code" />
+                <small id="error-codigo" class="form-feedback" aria-live="polite"></small>
+              </div>
+              <div class="btn-group-wrap" style="margin-bottom:0;">
+                <button type="button" id="btn-verificar-codigo" class="btn btn-primary" style="flex:1;">Verificar código</button>
+                <button type="button" id="btn-volver-registro" class="btn btn-outline">Cambiar correo</button>
+              </div>
+            </div>
+
+            <p id="estado-registro" class="form-feedback" aria-live="polite"></p>
+          </form>
+
+          <!-- Formulario: Iniciar sesión + Acceso biométrico -->
+          <form id="form-login" class="auth-form" hidden novalidate>
+            <h3 style="margin-top:0;">Inicia sesión</h3>
+
+            <div class="form-group">
+              <label for="login-email">Correo electrónico</label>
+              <input type="email" id="login-email" name="login_email" placeholder="ana@correo.com" autocomplete="email" required />
+              <small id="error-login-email" class="form-feedback" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Contraseña</label>
+              <input type="password" id="login-password" name="login_password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required />
+              <small id="error-login-password" class="form-feedback" aria-live="polite"></small>
+            </div>
+
+            <p class="helper-text">Cuentas demo: <strong>demo@hydrosense.pe</strong> / demo1234 (hogar) · <strong>lider@hydrosense.pe</strong> / lider1234 (líder).</p>
+            <button type="submit" class="btn btn-primary btn-full">Ingresar</button>
+
+            <div class="biometric-box">
+              <p class="helper-text" style="margin:0 0 8px;">Usa la huella o Face ID de este dispositivo (se configura la primera vez).</p>
+              <button type="button" class="btn btn-outline btn-full" id="btn-biometria">
+                <span aria-hidden="true" style="margin-right:8px;">🔐</span> Acceder en un instante (Huella / Face ID)
+              </button>
+            </div>
+
+            <p id="estado-login" class="form-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast de respuesta del asistente por voz -->
+  <div id="voice-toast" class="voice-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Botón flotante de Asistente por Voz (Mockup: Dashboard Familia / HU-019) -->
+  <button id="btn-asistente-voz" class="fab-voice" type="button" aria-label="Consultar consumo mediante comandos de voz" title="Asistente por voz">
+    <span aria-hidden="true">🎤</span>
+  </button>
+
+  <script src="js/main.js"></script>
+  <script src="js/hydrosense-views.js"></script>
+</body>
+</html>
