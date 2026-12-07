@@ -1,0 +1,401 @@
+/* ==========================================================================
+   HydroSense — Adaptación Responsive (Tablet <= 992px | Mobile <= 640px)
+   Cada sección ocupa una pantalla completa para reflejar el flujo del mockup
+   ========================================================================== */
+
+@media (max-width: 992px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .hero-grid,
+  .dashboard-preview-grid,
+  .auth-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    text-align: center;
+    justify-items: center;
+  }
+
+  .hero-description {
+    margin-inline: auto;
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-height: 60px;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: min(100% - 28px, var(--container-max));
+  }
+
+  /* Header limpio en una sola fila */
+  .header-inner {
+    min-height: var(--header-height);
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .accessible-toggle {
+    font-size: 0.78rem;
+    gap: 6px;
+    min-height: 40px;
+  }
+
+  /* Hero a pantalla completa estilo mockup Mobile */
+  .hero-section {
+    min-height: calc(100vh - var(--header-height));
+    padding: 24px 0 32px;
+    background: linear-gradient(180deg, var(--color-bg-soft-blue) 0%, var(--color-bg-page) 45%);
+  }
+
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-copy .badge {
+    order: 1;
+  }
+
+  .hero-copy h1 {
+    order: 2;
+    font-size: 2rem;
+    margin: 4px 0 0;
+  }
+
+  .hero-subtitle {
+    order: 3;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    max-width: 280px;
+    margin: 0;
+  }
+
+  .hero-description {
+    order: 5;
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  .hero-visual {
+    order: 4;
+    width: 100%;
+    padding: 6px 0;
+  }
+
+  .hero-orbit {
+    width: 215px;
+    height: 215px;
+  }
+
+  .orbit-center {
+    width: 94px;
+    height: 94px;
+  }
+
+  .orbit-node {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+  }
+
+  .hero-cta {
+    order: 6;
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  /* Cada sección ocupa una pantalla completa y se apila en 1 columna */
+  .section {
+    min-height: calc(100vh - var(--header-height));
+    padding: 36px 0;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-inline: auto;
+    margin-bottom: 24px;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .shortcuts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fab-voice {
+    right: 14px;
+    bottom: 14px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .monitoreo-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .metrics-3-grid {
+    grid-template-columns: 1fr;
+  }
+  .period-tabs {
+    width: 100%;
+  }
+  .period-tab {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 992px) {
+  .panel-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  body.is-panel-active .site-header .header-inner {
+    padding: 12px 16px;
+  }
+
+  .hs-panel-container {
+    padding: 20px 16px 40px;
+  }
+  .panel-page-title {
+    font-size: 1.35rem;
+  }
+  .shortcut-card-wide {
+    grid-column: auto;
+  }
+}
+
+/* ==========================================================================
+   Menú Hamburguesa en Tablet y Móvil (<= 992px)
+   Desktop (> 992px) mantiene la barra horizontal .hs-subnav intacta
+   ========================================================================== */
+.hs-hamburger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border, #DFE7EC);
+  background: #FFFFFF;
+  color: var(--color-dark, #123A52);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.hs-hamburger-btn:hover {
+  background: var(--color-bg-soft-blue, #E7F0FF);
+  border-color: var(--color-primary, #1262D5);
+  color: var(--color-primary, #1262D5);
+}
+
+.hs-hamburger-btn svg {
+  flex-shrink: 0;
+}
+
+/* En index.html el botón hamburguesa solo se muestra cuando el usuario está dentro de un panel (#funcionalidades o #panel-lider) */
+body:not(.is-panel-active) .site-header .hs-hamburger-btn {
+  display: none !important;
+}
+
+.hs-mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 58, 82, 0.45);
+  z-index: 1040;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.hs-mobile-nav-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 992px) {
+  .hs-hamburger-btn {
+    display: inline-flex;
+  }
+
+  .hs-topbar {
+    padding: 12px 18px;
+    gap: 10px;
+  }
+
+  .hs-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .site-header .header-inner {
+    flex-wrap: nowrap;
+  }
+
+  .site-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  /* Transformar .hs-subnav en panel lateral/desplegable (drawer) en Tablet y Móvil */
+  .hs-subnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(295px, 84vw);
+    max-width: 100%;
+    background: #FFFFFF;
+    border-right: 1px solid var(--color-border, #DFE7EC);
+    border-bottom: none;
+    padding: 18px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    z-index: 1050;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 18px 40px rgba(18, 58, 82, 0.22);
+  }
+
+  .hs-subnav.is-mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Encabezado interno del menú móvil */
+  .hs-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 14px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--color-border, #DFE7EC);
+  }
+
+  .hs-drawer-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--color-dark, #123A52);
+  }
+
+  .hs-drawer-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border, #DFE7EC);
+    background: #F8F9FA;
+    color: var(--color-dark, #123A52);
+    font-size: 1.15rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .hs-drawer-close:hover {
+    background: #E7F0FF;
+    color: #1262D5;
+  }
+
+  .hs-subnav .hs-nav-item {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border-bottom: none;
+    font-size: 0.94rem;
+    justify-content: flex-start;
+  }
+
+  .hs-subnav .hs-nav-item.active {
+    background: var(--color-bg-soft-blue, #E7F0FF);
+    color: var(--color-primary, #1262D5);
+    border-bottom: none;
+    font-weight: 700;
+  }
+
+  body.is-accessible .hs-subnav {
+    border-right: 2px solid #000000 !important;
+  }
+
+  body.is-accessible .hs-hamburger-btn {
+    border: 2px solid #000000 !important;
+  }
+}
+
+@media (min-width: 993px) {
+  .hs-drawer-header,
+  .hs-mobile-nav-backdrop {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hs-hamburger-label {
+    display: none;
+  }
+}
